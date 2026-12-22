@@ -1,12 +1,12 @@
-import { useMemo } from 'react';
-import * as THREE from 'three';
-import type { Aircraft } from '../../types';
-import { cabinBands, cabinLength } from '../../services/seatService';
-import { textTexture, windowTexture } from '../shared/geo';
+import { useMemo } from "react";
+import * as THREE from "three";
+import type { Aircraft } from "../../types";
+import { cabinBands, cabinLength } from "../../services/seatService";
+import { textTexture, windowTexture } from "../shared/geo";
 
 interface Props {
   aircraft: Aircraft;
-  theme: 'light' | 'dark';
+  theme: "light" | "dark";
 }
 
 const CY = 0.45; // fuselage centre height above the cabin floor
@@ -20,9 +20,10 @@ export function AircraftEnvironment({ aircraft, theme }: Props) {
   const R = aircraft.fuselageRadius;
   const L = cabinLength(aircraft);
   const bands = useMemo(() => cabinBands(aircraft), [aircraft]);
-  const dim = theme === 'dark' ? 0.85 : 1;
+  const dim = theme === "dark" ? 0.85 : 1;
 
-  const halfW = (y: number) => Math.sqrt(Math.max(0.04, R * R - (y - CY) * (y - CY)));
+  const halfW = (y: number) =>
+    Math.sqrt(Math.max(0.04, R * R - (y - CY) * (y - CY)));
 
   const floorW = halfW(0) * 2 - 0.06;
   const zFront = -L / 2 + 1.75;
@@ -88,22 +89,30 @@ export function AircraftEnvironment({ aircraft, theme }: Props) {
   const psuDotGeo = useMemo(() => new THREE.CircleGeometry(0.03, 12), []);
   const psuVentGeo = useMemo(() => new THREE.CircleGeometry(0.045, 12), []);
   const psuDotMat = useMemo(
-    () => new THREE.MeshBasicMaterial({ color: '#ffdca0', toneMapped: false }),
+    () => new THREE.MeshBasicMaterial({ color: "#ffdca0", toneMapped: false }),
     [],
   );
   const psuVentMat = useMemo(
-    () => new THREE.MeshBasicMaterial({ color: '#5b5b63', toneMapped: false }),
+    () => new THREE.MeshBasicMaterial({ color: "#5b5b63", toneMapped: false }),
     [],
   );
 
   const pathGeo = useMemo(() => new THREE.CircleGeometry(0.028, 10), []);
   const pathMat = useMemo(
-    () => new THREE.MeshBasicMaterial({ color: '#ffe6c2', toneMapped: false }),
+    () => new THREE.MeshBasicMaterial({ color: "#ffe6c2", toneMapped: false }),
     [],
   );
 
   const bulkTex = useMemo(
-    () => textTexture('SEATSCENE', { bg: '#0d1520', fg: '#cfe4f5', w: 256, h: 144, bold: true, font: '30' }),
+    () =>
+      textTexture("SEATSCENE", {
+        bg: "#0d1520",
+        fg: "#cfe4f5",
+        w: 256,
+        h: 144,
+        bold: true,
+        font: "30",
+      }),
     [],
   );
 
@@ -132,7 +141,12 @@ export function AircraftEnvironment({ aircraft, theme }: Props) {
           rotation-y={side === -1 ? Math.PI / 2 : -Math.PI / 2}
         >
           <planeGeometry args={[L - 2.4, 0.05]} />
-          <meshBasicMaterial color="#e8c99a" transparent opacity={0.35 * dim} toneMapped={false} />
+          <meshBasicMaterial
+            color="#e8c99a"
+            transparent
+            opacity={0.35 * dim}
+            toneMapped={false}
+          />
         </mesh>
       ))}
       {/* aisle path lights (instanced) */}
@@ -141,7 +155,9 @@ export function AircraftEnvironment({ aircraft, theme }: Props) {
         ref={(inst) => {
           if (!inst) return;
           const m = new THREE.Matrix4();
-          const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2, 0, 0));
+          const q = new THREE.Quaternion().setFromEuler(
+            new THREE.Euler(-Math.PI / 2, 0, 0),
+          );
           const s = new THREE.Vector3(1, 1, 1);
           const p = new THREE.Vector3();
           pathLights.forEach((item, i) => {
@@ -157,7 +173,7 @@ export function AircraftEnvironment({ aircraft, theme }: Props) {
       <mesh rotation-x={Math.PI / 2} position={[0, CY, 0]}>
         <cylinderGeometry args={[R, R, L, 30, 1, true]} />
         <meshStandardMaterial
-          color={theme === 'dark' ? '#c9c9cf' : '#dedee3'}
+          color={theme === "dark" ? "#c9c9cf" : "#dedee3"}
           side={THREE.DoubleSide}
           roughness={0.78}
           metalness={0.05}
@@ -180,15 +196,29 @@ export function AircraftEnvironment({ aircraft, theme }: Props) {
       </mesh>
       <mesh position={[0, CY + R - 0.3, binZ]} rotation-x={Math.PI / 2}>
         <planeGeometry args={[1.5, binLen - 0.6]} />
-        <meshBasicMaterial color="#ffe9c9" transparent opacity={0.09 * dim} blending={THREE.AdditiveBlending} depthWrite={false} />
+        <meshBasicMaterial
+          color="#ffe9c9"
+          transparent
+          opacity={0.09 * dim}
+          blending={THREE.AdditiveBlending}
+          depthWrite={false}
+        />
       </mesh>
 
       {/* Overhead bins + PSU strips */}
       {[-1, 1].map((side) => (
-        <group key={`bin-${side}`} position={[side * binX, binY, binZ]} rotation-z={side * -0.17}>
+        <group
+          key={`bin-${side}`}
+          position={[side * binX, binY, binZ]}
+          rotation-z={side * -0.17}
+        >
           <mesh castShadow>
             <boxGeometry args={[0.52, 0.44, binLen]} />
-            <meshStandardMaterial color="#e7e7ea" roughness={0.6} metalness={0.05} />
+            <meshStandardMaterial
+              color="#e7e7ea"
+              roughness={0.6}
+              metalness={0.05}
+            />
           </mesh>
           <mesh position={[0, -0.235, 0]}>
             <boxGeometry args={[0.5, 0.05, binLen]} />
@@ -249,7 +279,11 @@ export function AircraftEnvironment({ aircraft, theme }: Props) {
       {[-0.95, 0.95].map((x) => (
         <mesh key={`cart-f-${x}`} position={[x, 0.9, -L / 2 + 0.95]} castShadow>
           <boxGeometry args={[0.62, 1.8, 0.7]} />
-          <meshStandardMaterial color="#9a9aa2" roughness={0.55} metalness={0.25} />
+          <meshStandardMaterial
+            color="#9a9aa2"
+            roughness={0.55}
+            metalness={0.25}
+          />
         </mesh>
       ))}
 
@@ -280,7 +314,11 @@ export function AircraftEnvironment({ aircraft, theme }: Props) {
       ))}
       <mesh position={[0, 0.9, L / 2 - 0.7]} castShadow>
         <boxGeometry args={[0.6, 1.8, 0.7]} />
-        <meshStandardMaterial color="#9a9aa2" roughness={0.55} metalness={0.25} />
+        <meshStandardMaterial
+          color="#9a9aa2"
+          roughness={0.55}
+          metalness={0.25}
+        />
       </mesh>
 
       {/* Class curtains */}
@@ -295,7 +333,7 @@ export function AircraftEnvironment({ aircraft, theme }: Props) {
             >
               <planeGeometry args={[panelW, 2.3]} />
               <meshStandardMaterial
-                color={theme === 'dark' ? '#b9b6ae' : '#e6e3db'}
+                color={theme === "dark" ? "#b9b6ae" : "#e6e3db"}
                 transparent
                 opacity={0.88}
                 side={THREE.DoubleSide}
@@ -312,7 +350,9 @@ export function AircraftEnvironment({ aircraft, theme }: Props) {
         ref={(inst) => {
           if (!inst) return;
           const m = new THREE.Matrix4();
-          const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.PI / 2, 0, 0));
+          const q = new THREE.Quaternion().setFromEuler(
+            new THREE.Euler(Math.PI / 2, 0, 0),
+          );
           const s = new THREE.Vector3(1, 1, 1);
           const p = new THREE.Vector3();
           psuLights.forEach((pos, i) => {
@@ -328,7 +368,9 @@ export function AircraftEnvironment({ aircraft, theme }: Props) {
         ref={(inst) => {
           if (!inst) return;
           const m = new THREE.Matrix4();
-          const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.PI / 2, 0, 0));
+          const q = new THREE.Quaternion().setFromEuler(
+            new THREE.Euler(Math.PI / 2, 0, 0),
+          );
           const s = new THREE.Vector3(1, 1, 1);
           const p = new THREE.Vector3();
           psuVents.forEach((pos, i) => {
@@ -358,13 +400,15 @@ export function AircraftEnvironment({ aircraft, theme }: Props) {
       </mesh>
 
       {/* ── Lighting ── */}
-      <ambientLight intensity={theme === 'dark' ? 0.5 : 0.62} />
-      <hemisphereLight args={['#eaf0f7', '#1c1c20', theme === 'dark' ? 0.42 : 0.58]} />
+      <ambientLight intensity={theme === "dark" ? 0.5 : 0.62} />
+      <hemisphereLight
+        args={["#eaf0f7", "#1c1c20", theme === "dark" ? 0.42 : 0.58]}
+      />
       <directionalLight
         position={[3, 6, L * 0.25]}
-        intensity={theme === 'dark' ? 0.4 : 0.6}
+        intensity={theme === "dark" ? 0.4 : 0.6}
         color="#f2f5fa"
-        castShadow={theme !== 'dark'}
+        castShadow={theme !== "dark"}
         shadow-mapSize-width={1024}
         shadow-mapSize-height={1024}
         shadow-camera-near={1}
@@ -375,9 +419,27 @@ export function AircraftEnvironment({ aircraft, theme }: Props) {
         shadow-camera-bottom={-14}
         shadow-bias={-0.0005}
       />
-      <pointLight position={[0, CY + R - 0.5, -L / 5]} intensity={11 * dim} distance={13} decay={2} color="#ffe7c4" />
-      <pointLight position={[0, CY + R - 0.5, L / 5]} intensity={11 * dim} distance={13} decay={2} color="#ffe7c4" />
-      <pointLight position={[0, 1.6, zFront + 1.4]} intensity={7 * dim} distance={9} decay={2} color="#cfe4ff" />
+      <pointLight
+        position={[0, CY + R - 0.5, -L / 5]}
+        intensity={11 * dim}
+        distance={13}
+        decay={2}
+        color="#ffe7c4"
+      />
+      <pointLight
+        position={[0, CY + R - 0.5, L / 5]}
+        intensity={11 * dim}
+        distance={13}
+        decay={2}
+        color="#ffe7c4"
+      />
+      <pointLight
+        position={[0, 1.6, zFront + 1.4]}
+        intensity={7 * dim}
+        distance={9}
+        decay={2}
+        color="#cfe4ff"
+      />
     </group>
   );
 }

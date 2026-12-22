@@ -1,11 +1,11 @@
-import { useMemo, useRef } from 'react';
-import * as THREE from 'three';
-import { useFrame, type ThreeEvent } from '@react-three/fiber';
-import type { CabinClass, Seat, SeatView } from '../../types';
-import { accentMaterial, detailMaterial, stateMaterial } from '../shared/geo';
-import { aircraftSeatGeometry } from './aircraftSeatGeo';
+import { useMemo, useRef } from "react";
+import * as THREE from "three";
+import { useFrame, type ThreeEvent } from "@react-three/fiber";
+import type { CabinClass, Seat, SeatView } from "../../types";
+import { accentMaterial, detailMaterial, stateMaterial } from "../shared/geo";
+import { aircraftSeatGeometry } from "./aircraftSeatGeo";
 
-type SeatRenderView = SeatView | 'inactive';
+type SeatRenderView = SeatView | "inactive";
 
 interface SeatMeshProps {
   seat: Seat;
@@ -16,15 +16,22 @@ interface SeatMeshProps {
   onHover: (seat: Seat | null) => void;
 }
 
-function SeatMesh({ seat, view, hovered, width, onSelect, onHover }: SeatMeshProps) {
+function SeatMesh({
+  seat,
+  view,
+  hovered,
+  width,
+  onSelect,
+  onHover,
+}: SeatMeshProps) {
   const meshRef = useRef<THREE.Group>(null);
   const ringRef = useRef<THREE.Mesh>(null);
-  const cabin = (seat.cabin ?? 'economy') as CabinClass;
+  const cabin = (seat.cabin ?? "economy") as CabinClass;
   const geo = useMemo(() => aircraftSeatGeometry(cabin, width), [cabin, width]);
   const mat = stateMaterial(view);
   const accent = accentMaterial(cabin);
   const detail = detailMaterial();
-  const targetScale = hovered ? 1.08 : view === 'selected' ? 1.05 : 1;
+  const targetScale = hovered ? 1.08 : view === "selected" ? 1.05 : 1;
 
   useFrame((state, dt) => {
     const g = meshRef.current;
@@ -59,11 +66,22 @@ function SeatMesh({ seat, view, hovered, width, onSelect, onHover }: SeatMeshPro
         onSelect(seat);
       }}
     >
-      <mesh geometry={geo} material={[mat, accent, detail]} castShadow receiveShadow />
-      {view === 'selected' && (
+      <mesh
+        geometry={geo}
+        material={[mat, accent, detail]}
+        castShadow
+        receiveShadow
+      />
+      {view === "selected" && (
         <mesh ref={ringRef} rotation-x={-Math.PI / 2} position={[0, 0.02, 0]}>
           <circleGeometry args={[0.36, 24]} />
-          <meshBasicMaterial color="#2dd4bf" transparent opacity={0.5} toneMapped={false} depthWrite={false} />
+          <meshBasicMaterial
+            color="#2dd4bf"
+            transparent
+            opacity={0.5}
+            toneMapped={false}
+            depthWrite={false}
+          />
         </mesh>
       )}
     </group>
@@ -81,19 +99,31 @@ interface SeatsProps {
 }
 
 /** Cabin seats — seats outside the chosen cabin render in an inactive state. */
-export function AircraftSeats({ seats, selected, hoveredId, activeCabin, widths, onSelect, onHover }: SeatsProps) {
+export function AircraftSeats({
+  seats,
+  selected,
+  hoveredId,
+  activeCabin,
+  widths,
+  onSelect,
+  onHover,
+}: SeatsProps) {
   return (
     <group>
       {seats.map((seat) => {
         const inCabin = seat.cabin === activeCabin;
-        const view: SeatRenderView = selected.has(seat.id) ? 'selected' : inCabin ? seat.state : 'inactive';
+        const view: SeatRenderView = selected.has(seat.id)
+          ? "selected"
+          : inCabin
+            ? seat.state
+            : "inactive";
         return (
           <SeatMesh
             key={seat.id}
             seat={seat}
             view={view}
             hovered={hoveredId === seat.id}
-            width={widths[seat.cabin ?? 'economy'] ?? 0.46}
+            width={widths[seat.cabin ?? "economy"] ?? 0.46}
             onSelect={onSelect}
             onHover={onHover}
           />

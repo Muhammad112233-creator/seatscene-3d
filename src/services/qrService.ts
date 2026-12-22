@@ -1,4 +1,4 @@
-import { hashString } from '../utils/hash';
+import { hashString } from "../utils/hash";
 
 /**
  * Renders a QR-code-style demo matrix. This is a decorative, deterministic
@@ -6,7 +6,9 @@ import { hashString } from '../utils/hash';
  * demo tickets — it does not encode a real URL.
  */
 export function qrMatrix(text: string, size = 25): boolean[][] {
-  const m: boolean[][] = Array.from({ length: size }, () => Array<boolean>(size).fill(false));
+  const m: boolean[][] = Array.from({ length: size }, () =>
+    Array<boolean>(size).fill(false),
+  );
 
   const placeFinder = (ox: number, oy: number) => {
     for (let y = 0; y < 7; y++) {
@@ -32,7 +34,7 @@ export function qrMatrix(text: string, size = 25): boolean[][] {
   let seed = hashString(text) || 1;
   const nextBit = () => {
     seed = (seed * 1664525 + 1013904223) >>> 0;
-    return (seed >>> 31) === 1;
+    return seed >>> 31 === 1;
   };
 
   const inFinder = (x: number, y: number) =>

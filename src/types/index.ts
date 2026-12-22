@@ -1,26 +1,31 @@
 // ── SeatScene shared types ────────────────────────────────────────────────
-export type Lang = 'en' | 'ur';
-export type ThemeMode = 'light' | 'dark';
-export type QualitySetting = 'auto' | 'high' | 'low';
-export type EffectiveQuality = 'high' | 'medium' | 'low';
+export type Lang = "en" | "ur";
+export type ThemeMode = "light" | "dark";
+export type QualitySetting = "auto" | "high" | "low";
+export type EffectiveQuality = "high" | "medium" | "low";
 
 /** Base availability of a seat (selection is a UI overlay on top). */
-export type SeatState = 'available' | 'occupied' | 'reserved' | 'unavailable';
+export type SeatState = "available" | "occupied" | "reserved" | "unavailable";
 
 /** Rendered state including the user's own selection. */
-export type SeatView = SeatState | 'selected';
+export type SeatView = SeatState | "selected";
 
 export type CinemaCategory =
-  | 'standard'
-  | 'premium'
-  | 'vip'
-  | 'recliner'
-  | 'couple'
-  | 'accessible';
+  | "standard"
+  | "premium"
+  | "vip"
+  | "recliner"
+  | "couple"
+  | "accessible";
 
-export type CabinClass = 'economy' | 'premium-economy' | 'business' | 'first';
+export type CabinClass = "economy" | "premium-economy" | "business" | "first";
 
-export type SeatFeature = 'window' | 'aisle' | 'middle' | 'legroom' | 'extra-legroom';
+export type SeatFeature =
+  | "window"
+  | "aisle"
+  | "middle"
+  | "legroom"
+  | "extra-legroom";
 
 export interface Seat {
   id: string; // e.g. "12A"
@@ -176,9 +181,9 @@ export interface FlightBookingData {
 
 export interface Booking {
   ref: string;
-  type: 'cinema' | 'flight';
+  type: "cinema" | "flight";
   createdAt: string;
-  status: 'confirmed' | 'cancelled';
+  status: "confirmed" | "cancelled";
   cinema?: CinemaBookingData;
   flight?: FlightBookingData;
 }
@@ -190,10 +195,6 @@ export interface AppSettings {
   cinematicScroll: boolean;
 }
 
-export type BookingStep =
-  | 'configure'
-  | 'seats'
-  | 'review'
-  | 'done';
+export type BookingStep = "configure" | "seats" | "review" | "done";
 
-export type FlightStep = 'search' | 'results' | 'seats' | 'review' | 'done';
+export type FlightStep = "search" | "results" | "seats" | "review" | "done";

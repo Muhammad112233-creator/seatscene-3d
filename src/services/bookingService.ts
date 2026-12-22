@@ -1,7 +1,7 @@
-import type { Booking } from '../types';
+import type { Booking } from "../types";
 
-const BOOKINGS_KEY = 'ss.bookings';
-const SELECTION_PREFIX = 'ss.selection.';
+const BOOKINGS_KEY = "ss.bookings";
+const SELECTION_PREFIX = "ss.selection.";
 
 function safeParse<T>(raw: string | null, fallback: T): T {
   if (!raw) return fallback;
@@ -20,12 +20,12 @@ export function saveBookings(bookings: Booking[]): void {
   localStorage.setItem(BOOKINGS_KEY, JSON.stringify(bookings));
 }
 
-export function generateRef(type: 'cinema' | 'flight'): string {
-  const prefix = type === 'cinema' ? 'SC' : 'SF';
-  const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-  let body = '';
+export function generateRef(type: "cinema" | "flight"): string {
+  const prefix = type === "cinema" ? "SC" : "SF";
+  const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let body = "";
   const bytes = new Uint8Array(6);
-  if (typeof crypto !== 'undefined' && crypto.getRandomValues) {
+  if (typeof crypto !== "undefined" && crypto.getRandomValues) {
     crypto.getRandomValues(bytes);
   } else {
     for (let i = 0; i < 6; i++) bytes[i] = Math.floor(Math.random() * 256);
@@ -34,7 +34,10 @@ export function generateRef(type: 'cinema' | 'flight'): string {
   return `${prefix}-${body}`;
 }
 
-export function createRef(bookings: Booking[], type: 'cinema' | 'flight'): string {
+export function createRef(
+  bookings: Booking[],
+  type: "cinema" | "flight",
+): string {
   let ref = generateRef(type);
   let guard = 0;
   while (bookings.some((b) => b.ref === ref) && guard < 20) {
@@ -59,7 +62,13 @@ export function clearAllLocalData(): void {
   const keys: string[] = [];
   for (let i = 0; i < localStorage.length; i++) {
     const k = localStorage.key(i);
-    if (k && (k === BOOKINGS_KEY || k.startsWith(SELECTION_PREFIX) || k.startsWith('ss.'))) keys.push(k);
+    if (
+      k &&
+      (k === BOOKINGS_KEY ||
+        k.startsWith(SELECTION_PREFIX) ||
+        k.startsWith("ss."))
+    )
+      keys.push(k);
   }
   keys.forEach((k) => localStorage.removeItem(k));
 }

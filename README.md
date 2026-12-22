@@ -170,97 +170,6 @@ npm run build
 - `vite.config.ts` sets `base: "./"`, so **relative asset paths** are used and the build
   works from any sub-path (project pages site, custom domain, subfolder) without changes.
 
-## 6. Deploying to GitHub Pages (beginner guide)
-
-### Method A — automatic deployment with GitHub Actions (recommended)
-
-The repository already contains `.github/workflows/deploy.yml`, so GitHub builds and
-publishes the site automatically on every push.
-
-**Step 1 — create a GitHub repository**
-
-1. Sign in at <https://github.com>, click the **+** icon (top right) -> **New repository**.
-2. Repository name: `seatscene-3d` (or anything you like).
-3. Keep it **Public** (free accounts can only publish public pages).
-4. Do **not** tick "Add a README" (your project already has files).
-5. Click **Create repository**.
-
-**Step 2 — upload your project**
-
-The project folder already contains a git repository with its first commit, so you only
-need to connect it to GitHub and push. Run these two lines one at a time in the VS Code
-terminal:
-
-```powershell
-git remote add origin https://github.com/YOUR-USERNAME/seatscene-3d.git
-git push -u origin main
-```
-
-Replace `YOUR-USERNAME` with your GitHub username. When Git asks for credentials, enter
-your username and a **Personal Access Token** (GitHub -> Settings -> Developer settings ->
-Personal access tokens -> generate a token with `repo` permission) instead of a password.
-
-<details>
-<summary>If you copied the files into a new folder without the <code>.git</code> history</summary>
-
-Run this full sequence instead:
-
-```powershell
-git init
-git add .
-git commit -m "SeatScene 3D booking platform"
-git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/seatscene-3d.git
-git push -u origin main
-```
-</details>
-
-**Step 3 — enable GitHub Pages**
-
-1. On your repository page open **Settings -> Pages** (left sidebar).
-2. Under **Build and deployment -> Source** choose **GitHub Actions**.
-3. Open the **Actions** tab: the workflow runs on the first push.
-4. When it finishes (green check), return to **Settings -> Pages**: it shows your live
-   address, for example `https://YOUR-USERNAME.github.io/seatscene-3d/`
-
-**Step 4 — share**
-
-Open that address — it is your public website. Send the link to anyone.
-
-### Method B — manual folder publish
-
-1. Repository **Settings -> Pages**.
-2. **Source**: "Deploy from a branch".
-3. Branch `main`, folder `/ (root)` or `/docs` -> **Save**.
-   For this route you must commit the *built* site: run `npm run build`, copy the
-   contents of `dist/` into a `docs/` folder in the repo, commit and push, then select
-   `/docs` above. (Method A is easier because GitHub Actions builds for you.)
-
-### Why hash URLs? (refresh behaviour)
-
-The app uses URLs like `https://.../seatscene-3d/#/cinema`. Refreshing any page works
-out of the box on GitHub Pages because the server always receives the same `index.html`,
-so there are no 404 errors and no server configuration is needed.
-
-### Custom domain (optional)
-
-**Settings -> Pages -> Custom domain** -> type your domain -> follow the DNS records
-GitHub shows. `base: "./"` keeps assets working there too.
-
-## 7. Updating the website after changes
-
-1. Open the project in VS Code and edit code or data.
-2. Test locally with `npm run dev`.
-3. Then run:
-
-```powershell
-git add .
-git commit -m "Describe your change"
-git push
-```
-
-4. GitHub Actions rebuilds and republishes automatically (about a minute). Refresh the site.
-
 ## 8. Editing the demo data
 
 All demo content is plain JSON in `src/data/` — no component changes needed:
@@ -277,19 +186,19 @@ Seat availability is generated deterministically from the show/flight id — cha
 
 ## 9. Troubleshooting
 
-| Problem | Fix |
-| --- | --- |
-| `npm : command not found` | Reinstall Node.js LTS and restart VS Code / PowerShell. |
-| `EADDRINUSE: port ... in use` | Another dev server is running: press `Ctrl+C` in its terminal, or run `npm run dev -- --port 5179`. |
-| `Cannot find module ...` after switching branches | Delete `node_modules` and `package-lock.json`, run `npm install` again. |
-| Blank page in browser | Press F12 -> Console tab and read the red error, then `npm install` and reload. |
-| 404 after refreshing a deployed site | SeatScene uses hash routing, so refresh should always work. If you see 404 you are opening `dist/index.html` straight from disk — serve the folder with a web server instead (`npm run preview` or GitHub Pages). |
-| 3D scene shows the fallback message | The browser/GPU has no WebGL. Click **List view** — the full booking flow still works. |
-| Site feels slow on an old laptop | Settings -> Performance -> Render quality -> **Low** (disables shadows, limits resolution). |
-| Urdu font looks wrong | If Google Fonts is unreachable the app falls back to system Nastaliq fonts; functionality is unaffected. |
-| `git push` asks for credentials | Create a Personal Access Token on GitHub and use it as the password. |
-| Pages site not updating | Actions tab -> latest run -> read the error, fix, push again (or push an empty commit to re-run). |
-| PDF download blocked | Allow multiple downloads for the site when the browser asks. |
+| Problem                                           | Fix                                                                                                                                                                                                               |
+| ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm : command not found`                         | Reinstall Node.js LTS and restart VS Code / PowerShell.                                                                                                                                                           |
+| `EADDRINUSE: port ... in use`                     | Another dev server is running: press `Ctrl+C` in its terminal, or run `npm run dev -- --port 5179`.                                                                                                               |
+| `Cannot find module ...` after switching branches | Delete `node_modules` and `package-lock.json`, run `npm install` again.                                                                                                                                           |
+| Blank page in browser                             | Press F12 -> Console tab and read the red error, then `npm install` and reload.                                                                                                                                   |
+| 404 after refreshing a deployed site              | SeatScene uses hash routing, so refresh should always work. If you see 404 you are opening `dist/index.html` straight from disk — serve the folder with a web server instead (`npm run preview` or GitHub Pages). |
+| 3D scene shows the fallback message               | The browser/GPU has no WebGL. Click **List view** — the full booking flow still works.                                                                                                                            |
+| Site feels slow on an old laptop                  | Settings -> Performance -> Render quality -> **Low** (disables shadows, limits resolution).                                                                                                                       |
+| Urdu font looks wrong                             | If Google Fonts is unreachable the app falls back to system Nastaliq fonts; functionality is unaffected.                                                                                                          |
+| `git push` asks for credentials                   | Create a Personal Access Token on GitHub and use it as the password.                                                                                                                                              |
+| Pages site not updating                           | Actions tab -> latest run -> read the error, fix, push again (or push an empty commit to re-run).                                                                                                                 |
+| PDF download blocked                              | Allow multiple downloads for the site when the browser asks.                                                                                                                                                      |
 
 ## 10. Accessibility and performance
 

@@ -2,7 +2,10 @@
 <html lang="en" dir="ltr" data-theme="light">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
     <title>SeatScene — Experience Your Seat Before You Book</title>
     <meta
       name="description"
@@ -23,12 +26,12 @@
       // Apply saved theme/language before first paint to avoid flashes.
       (function () {
         try {
-          var t = localStorage.getItem('ss.theme') || 'light';
-          var l = localStorage.getItem('ss.lang') || 'en';
+          var t = localStorage.getItem("ss.theme") || "light";
+          var l = localStorage.getItem("ss.lang") || "en";
           var root = document.documentElement;
-          root.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
-          root.setAttribute('lang', l === 'ur' ? 'ur' : 'en');
-          root.setAttribute('dir', l === 'ur' ? 'rtl' : 'ltr');
+          root.setAttribute("data-theme", t === "dark" ? "dark" : "light");
+          root.setAttribute("lang", l === "ur" ? "ur" : "en");
+          root.setAttribute("dir", l === "ur" ? "rtl" : "ltr");
         } catch (e) {}
       })();
     </script>

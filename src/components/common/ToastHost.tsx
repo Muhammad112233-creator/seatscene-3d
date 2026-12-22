@@ -1,5 +1,5 @@
-import { CheckCircle2, Info, AlertTriangle, XCircle } from 'lucide-react';
-import { useToast } from '../../contexts/ToastContext';
+import { CheckCircle2, Info, AlertTriangle, XCircle } from "lucide-react";
+import { useToast } from "../../contexts/ToastContext";
 
 const icons = {
   info: Info,
@@ -20,7 +20,13 @@ export function ToastHost() {
             className={`toast ${t.tone}`}
             onClick={() => dismiss(t.id)}
             type="button"
-            style={{ display: 'inline-flex', alignItems: 'center', gap: 8, border: 0, cursor: 'pointer' }}
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 8,
+              border: 0,
+              cursor: "pointer",
+            }}
           >
             <Icon size={15} aria-hidden />
             {t.message}

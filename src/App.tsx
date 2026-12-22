@@ -1,33 +1,40 @@
-import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
-import { HashRouter, Route, Routes, useLocation, Link } from 'react-router-dom';
-import { SettingsProvider, useSettings } from './contexts/SettingsContext';
-import { BookingsProvider } from './contexts/BookingsContext';
-import { ToastProvider } from './contexts/ToastContext';
-import { I18nProvider } from './i18n';
-import { Header, Footer } from './components/navigation/Header';
-import { LogoReveal } from './components/common/LogoReveal';
-import { ToastHost } from './components/common/ToastHost';
-import { EmptyState, Spinner } from './components/common/Primitives';
-import { Home } from './pages/Home';
-import { Compass } from 'lucide-react';
+import { Suspense, lazy, useCallback, useEffect, useState } from "react";
+import { HashRouter, Route, Routes, useLocation, Link } from "react-router-dom";
+import { SettingsProvider, useSettings } from "./contexts/SettingsContext";
+import { BookingsProvider } from "./contexts/BookingsContext";
+import { ToastProvider } from "./contexts/ToastContext";
+import { I18nProvider } from "./i18n";
+import { Header, Footer } from "./components/navigation/Header";
+import { LogoReveal } from "./components/common/LogoReveal";
+import { ToastHost } from "./components/common/ToastHost";
+import { EmptyState, Spinner } from "./components/common/Primitives";
+import { Home } from "./pages/Home";
+import { Compass } from "lucide-react";
 
-const CinemaBooking = lazy(() => import('./pages/CinemaBooking'));
-const FlightBooking = lazy(() => import('./pages/FlightBooking'));
-const MyBookings = lazy(() => import('./pages/MyBookings'));
-const Help = lazy(() => import('./pages/Help'));
-const Settings = lazy(() => import('./pages/Settings'));
+const CinemaBooking = lazy(() => import("./pages/CinemaBooking"));
+const FlightBooking = lazy(() => import("./pages/FlightBooking"));
+const MyBookings = lazy(() => import("./pages/MyBookings"));
+const Help = lazy(() => import("./pages/Help"));
+const Settings = lazy(() => import("./pages/Settings"));
 
 function ScrollToTop() {
   const { pathname } = useLocation();
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    window.scrollTo({ top: 0, behavior: "auto" });
   }, [pathname]);
   return null;
 }
 
 function PageFallback() {
   return (
-    <div style={{ display: 'grid', placeItems: 'center', minHeight: '50vh', gap: 14 }}>
+    <div
+      style={{
+        display: "grid",
+        placeItems: "center",
+        minHeight: "50vh",
+        gap: 14,
+      }}
+    >
       <Spinner />
     </div>
   );
@@ -35,7 +42,7 @@ function PageFallback() {
 
 function NotFound() {
   return (
-    <div className="container" style={{ padding: '70px 20px' }}>
+    <div className="container" style={{ padding: "70px 20px" }}>
       <EmptyState
         icon={<Compass size={38} />}
         title="404"

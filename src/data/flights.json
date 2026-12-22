@@ -1,55 +1,495 @@
 {
   "airports": [
-    { "code": "LHE", "city": "Lahore", "cityUr": "لاہور", "name": "Allama Iqbal International", "nameUr": "علامہ اقبال بین الاقوامی" },
-    { "code": "KHI", "city": "Karachi", "cityUr": "کراچی", "name": "Jinnah International", "nameUr": "جنہ بین الاقوامی" },
-    { "code": "ISB", "city": "Islamabad", "cityUr": "اسلام آباد", "name": "Islamabad International", "nameUr": "اسلام آباد بین الاقوامی" },
-    { "code": "DXB", "city": "Dubai", "cityUr": "دبئی", "name": "Dubai International", "nameUr": "دبئی بین الاقوامی" },
-    { "code": "DOH", "city": "Doha", "cityUr": "دوحہ", "name": "Hamad International", "nameUr": "حمد بین الاقوامی" },
-    { "code": "IST", "city": "Istanbul", "cityUr": "استنبول", "name": "Istanbul Airport", "nameUr": "استنبول ایئرپورٹ" },
-    { "code": "MLE", "city": "Male", "cityUr": "ملے", "name": "Velana International", "nameUr": "ویلانا بین الاقوامی" }
+    {
+      "code": "LHE",
+      "city": "Lahore",
+      "cityUr": "لاہور",
+      "name": "Allama Iqbal International",
+      "nameUr": "علامہ اقبال بین الاقوامی"
+    },
+    {
+      "code": "KHI",
+      "city": "Karachi",
+      "cityUr": "کراچی",
+      "name": "Jinnah International",
+      "nameUr": "جنہ بین الاقوامی"
+    },
+    {
+      "code": "ISB",
+      "city": "Islamabad",
+      "cityUr": "اسلام آباد",
+      "name": "Islamabad International",
+      "nameUr": "اسلام آباد بین الاقوامی"
+    },
+    {
+      "code": "DXB",
+      "city": "Dubai",
+      "cityUr": "دبئی",
+      "name": "Dubai International",
+      "nameUr": "دبئی بین الاقوامی"
+    },
+    {
+      "code": "DOH",
+      "city": "Doha",
+      "cityUr": "دوحہ",
+      "name": "Hamad International",
+      "nameUr": "حمد بین الاقوامی"
+    },
+    {
+      "code": "IST",
+      "city": "Istanbul",
+      "cityUr": "استنبول",
+      "name": "Istanbul Airport",
+      "nameUr": "استنبول ایئرپورٹ"
+    },
+    {
+      "code": "MLE",
+      "city": "Male",
+      "cityUr": "ملے",
+      "name": "Velana International",
+      "nameUr": "ویلانا بین الاقوامی"
+    }
   ],
   "airlines": [
-    { "id": "SK", "name": "Skyline Airways", "nameUr": "اسکائی لائن ایرویز", "code": "SK", "color": "#0f766e" },
-    { "id": "OR", "name": "Orient Air", "nameUr": "اورینٹ ایئر", "code": "OR", "color": "#b45309" },
-    { "id": "CA", "name": "Crescent Aviation", "nameUr": "کریسینٹ ایوی ایشن", "code": "CA", "color": "#1d4ed8" },
-    { "id": "PP", "name": "Pearl Pacific", "nameUr": "پرل پیسیفک", "code": "PP", "color": "#9f1239" }
+    {
+      "id": "SK",
+      "name": "Skyline Airways",
+      "nameUr": "اسکائی لائن ایرویز",
+      "code": "SK",
+      "color": "#0f766e"
+    },
+    {
+      "id": "OR",
+      "name": "Orient Air",
+      "nameUr": "اورینٹ ایئر",
+      "code": "OR",
+      "color": "#b45309"
+    },
+    {
+      "id": "CA",
+      "name": "Crescent Aviation",
+      "nameUr": "کریسینٹ ایوی ایشن",
+      "code": "CA",
+      "color": "#1d4ed8"
+    },
+    {
+      "id": "PP",
+      "name": "Pearl Pacific",
+      "nameUr": "پرل پیسیفک",
+      "code": "PP",
+      "color": "#9f1239"
+    }
   ],
   "flights": [
-    { "id": "SK-204", "airline": "SK", "from": "LHE", "to": "KHI", "dep": "08:15", "arr": "10:05", "duration": "1h 50m", "aircraft": "A321", "prices": { "economy": 28500, "business": 74500 } },
-    { "id": "OR-318", "airline": "OR", "from": "LHE", "to": "KHI", "dep": "13:40", "arr": "15:25", "duration": "1h 45m", "aircraft": "A320", "prices": { "economy": 26900, "business": 69000 } },
-    { "id": "CA-512", "airline": "CA", "from": "LHE", "to": "KHI", "dep": "19:10", "arr": "20:55", "duration": "1h 45m", "aircraft": "A321", "prices": { "economy": 31200, "business": 78000 } },
-    { "id": "SK-205", "airline": "SK", "from": "KHI", "to": "LHE", "dep": "09:00", "arr": "10:45", "duration": "1h 45m", "aircraft": "A321", "prices": { "economy": 28500, "business": 74500 } },
-    { "id": "OR-319", "airline": "OR", "from": "KHI", "to": "LHE", "dep": "16:20", "arr": "18:05", "duration": "1h 45m", "aircraft": "A320", "prices": { "economy": 26900, "business": 69000 } },
-    { "id": "CA-513", "airline": "CA", "from": "KHI", "to": "LHE", "dep": "21:30", "arr": "23:10", "duration": "1h 40m", "aircraft": "A321", "prices": { "economy": 31200, "business": 78000 } },
+    {
+      "id": "SK-204",
+      "airline": "SK",
+      "from": "LHE",
+      "to": "KHI",
+      "dep": "08:15",
+      "arr": "10:05",
+      "duration": "1h 50m",
+      "aircraft": "A321",
+      "prices": { "economy": 28500, "business": 74500 }
+    },
+    {
+      "id": "OR-318",
+      "airline": "OR",
+      "from": "LHE",
+      "to": "KHI",
+      "dep": "13:40",
+      "arr": "15:25",
+      "duration": "1h 45m",
+      "aircraft": "A320",
+      "prices": { "economy": 26900, "business": 69000 }
+    },
+    {
+      "id": "CA-512",
+      "airline": "CA",
+      "from": "LHE",
+      "to": "KHI",
+      "dep": "19:10",
+      "arr": "20:55",
+      "duration": "1h 45m",
+      "aircraft": "A321",
+      "prices": { "economy": 31200, "business": 78000 }
+    },
+    {
+      "id": "SK-205",
+      "airline": "SK",
+      "from": "KHI",
+      "to": "LHE",
+      "dep": "09:00",
+      "arr": "10:45",
+      "duration": "1h 45m",
+      "aircraft": "A321",
+      "prices": { "economy": 28500, "business": 74500 }
+    },
+    {
+      "id": "OR-319",
+      "airline": "OR",
+      "from": "KHI",
+      "to": "LHE",
+      "dep": "16:20",
+      "arr": "18:05",
+      "duration": "1h 45m",
+      "aircraft": "A320",
+      "prices": { "economy": 26900, "business": 69000 }
+    },
+    {
+      "id": "CA-513",
+      "airline": "CA",
+      "from": "KHI",
+      "to": "LHE",
+      "dep": "21:30",
+      "arr": "23:10",
+      "duration": "1h 40m",
+      "aircraft": "A321",
+      "prices": { "economy": 31200, "business": 78000 }
+    },
 
-    { "id": "SK-402", "airline": "SK", "from": "LHE", "to": "DXB", "dep": "02:30", "arr": "04:45", "duration": "3h 15m", "aircraft": "A330", "prices": { "economy": 64500, "premium-economy": 92000, "business": 185000 } },
-    { "id": "PP-706", "airline": "PP", "from": "LHE", "to": "DXB", "dep": "09:20", "arr": "11:35", "duration": "3h 15m", "aircraft": "A350", "prices": { "economy": 61900, "premium-economy": 88000, "business": 176000, "first": 305000 } },
-    { "id": "OR-410", "airline": "OR", "from": "LHE", "to": "DXB", "dep": "21:15", "arr": "23:30", "duration": "3h 15m", "aircraft": "A321", "prices": { "economy": 58500, "business": 142000 } },
-    { "id": "SK-403", "airline": "SK", "from": "DXB", "to": "LHE", "dep": "06:00", "arr": "08:25", "duration": "3h 25m", "aircraft": "A330", "prices": { "economy": 64500, "premium-economy": 92000, "business": 185000 } },
-    { "id": "PP-707", "airline": "PP", "from": "DXB", "to": "LHE", "dep": "13:40", "arr": "16:00", "duration": "3h 20m", "aircraft": "A350", "prices": { "economy": 61900, "premium-economy": 88000, "business": 176000, "first": 305000 } },
-    { "id": "OR-411", "airline": "OR", "from": "DXB", "to": "LHE", "dep": "22:40", "arr": "01:10", "duration": "3h 30m", "aircraft": "A321", "prices": { "economy": 58500, "business": 142000 } },
+    {
+      "id": "SK-402",
+      "airline": "SK",
+      "from": "LHE",
+      "to": "DXB",
+      "dep": "02:30",
+      "arr": "04:45",
+      "duration": "3h 15m",
+      "aircraft": "A330",
+      "prices": {
+        "economy": 64500,
+        "premium-economy": 92000,
+        "business": 185000
+      }
+    },
+    {
+      "id": "PP-706",
+      "airline": "PP",
+      "from": "LHE",
+      "to": "DXB",
+      "dep": "09:20",
+      "arr": "11:35",
+      "duration": "3h 15m",
+      "aircraft": "A350",
+      "prices": {
+        "economy": 61900,
+        "premium-economy": 88000,
+        "business": 176000,
+        "first": 305000
+      }
+    },
+    {
+      "id": "OR-410",
+      "airline": "OR",
+      "from": "LHE",
+      "to": "DXB",
+      "dep": "21:15",
+      "arr": "23:30",
+      "duration": "3h 15m",
+      "aircraft": "A321",
+      "prices": { "economy": 58500, "business": 142000 }
+    },
+    {
+      "id": "SK-403",
+      "airline": "SK",
+      "from": "DXB",
+      "to": "LHE",
+      "dep": "06:00",
+      "arr": "08:25",
+      "duration": "3h 25m",
+      "aircraft": "A330",
+      "prices": {
+        "economy": 64500,
+        "premium-economy": 92000,
+        "business": 185000
+      }
+    },
+    {
+      "id": "PP-707",
+      "airline": "PP",
+      "from": "DXB",
+      "to": "LHE",
+      "dep": "13:40",
+      "arr": "16:00",
+      "duration": "3h 20m",
+      "aircraft": "A350",
+      "prices": {
+        "economy": 61900,
+        "premium-economy": 88000,
+        "business": 176000,
+        "first": 305000
+      }
+    },
+    {
+      "id": "OR-411",
+      "airline": "OR",
+      "from": "DXB",
+      "to": "LHE",
+      "dep": "22:40",
+      "arr": "01:10",
+      "duration": "3h 30m",
+      "aircraft": "A321",
+      "prices": { "economy": 58500, "business": 142000 }
+    },
 
-    { "id": "CA-620", "airline": "CA", "from": "LHE", "to": "DOH", "dep": "04:45", "arr": "06:55", "duration": "3h 10m", "aircraft": "A350", "prices": { "economy": 67200, "premium-economy": 95000, "business": 190000, "first": 335000 } },
-    { "id": "PP-712", "airline": "PP", "from": "LHE", "to": "DOH", "dep": "18:05", "arr": "20:15", "duration": "3h 10m", "aircraft": "B787", "prices": { "economy": 63800, "premium-economy": 91000, "business": 181000, "first": 315000 } },
-    { "id": "CA-621", "airline": "CA", "from": "DOH", "to": "LHE", "dep": "09:30", "arr": "13:05", "duration": "3h 35m", "aircraft": "A350", "prices": { "economy": 67200, "premium-economy": 95000, "business": 190000, "first": 335000 } },
-    { "id": "PP-713", "airline": "PP", "from": "DOH", "to": "LHE", "dep": "21:40", "arr": "01:20", "duration": "3h 40m", "aircraft": "B787", "prices": { "economy": 63800, "premium-economy": 91000, "business": 181000, "first": 315000 } },
+    {
+      "id": "CA-620",
+      "airline": "CA",
+      "from": "LHE",
+      "to": "DOH",
+      "dep": "04:45",
+      "arr": "06:55",
+      "duration": "3h 10m",
+      "aircraft": "A350",
+      "prices": {
+        "economy": 67200,
+        "premium-economy": 95000,
+        "business": 190000,
+        "first": 335000
+      }
+    },
+    {
+      "id": "PP-712",
+      "airline": "PP",
+      "from": "LHE",
+      "to": "DOH",
+      "dep": "18:05",
+      "arr": "20:15",
+      "duration": "3h 10m",
+      "aircraft": "B787",
+      "prices": {
+        "economy": 63800,
+        "premium-economy": 91000,
+        "business": 181000,
+        "first": 315000
+      }
+    },
+    {
+      "id": "CA-621",
+      "airline": "CA",
+      "from": "DOH",
+      "to": "LHE",
+      "dep": "09:30",
+      "arr": "13:05",
+      "duration": "3h 35m",
+      "aircraft": "A350",
+      "prices": {
+        "economy": 67200,
+        "premium-economy": 95000,
+        "business": 190000,
+        "first": 335000
+      }
+    },
+    {
+      "id": "PP-713",
+      "airline": "PP",
+      "from": "DOH",
+      "to": "LHE",
+      "dep": "21:40",
+      "arr": "01:20",
+      "duration": "3h 40m",
+      "aircraft": "B787",
+      "prices": {
+        "economy": 63800,
+        "premium-economy": 91000,
+        "business": 181000,
+        "first": 315000
+      }
+    },
 
-    { "id": "SK-455", "airline": "SK", "from": "ISB", "to": "DXB", "dep": "07:40", "arr": "10:00", "duration": "3h 20m", "aircraft": "A330", "prices": { "economy": 66000, "premium-economy": 93500, "business": 188000 } },
-    { "id": "OR-460", "airline": "OR", "from": "ISB", "to": "DXB", "dep": "20:10", "arr": "22:30", "duration": "3h 20m", "aircraft": "A321", "prices": { "economy": 59900, "business": 145000 } },
-    { "id": "SK-456", "airline": "SK", "from": "DXB", "to": "ISB", "dep": "11:30", "arr": "15:05", "duration": "3h 35m", "aircraft": "A330", "prices": { "economy": 66000, "premium-economy": 93500, "business": 188000 } },
-    { "id": "OR-461", "airline": "OR", "from": "DXB", "to": "ISB", "dep": "23:15", "arr": "02:55", "duration": "3h 40m", "aircraft": "A321", "prices": { "economy": 59900, "business": 145000 } },
+    {
+      "id": "SK-455",
+      "airline": "SK",
+      "from": "ISB",
+      "to": "DXB",
+      "dep": "07:40",
+      "arr": "10:00",
+      "duration": "3h 20m",
+      "aircraft": "A330",
+      "prices": {
+        "economy": 66000,
+        "premium-economy": 93500,
+        "business": 188000
+      }
+    },
+    {
+      "id": "OR-460",
+      "airline": "OR",
+      "from": "ISB",
+      "to": "DXB",
+      "dep": "20:10",
+      "arr": "22:30",
+      "duration": "3h 20m",
+      "aircraft": "A321",
+      "prices": { "economy": 59900, "business": 145000 }
+    },
+    {
+      "id": "SK-456",
+      "airline": "SK",
+      "from": "DXB",
+      "to": "ISB",
+      "dep": "11:30",
+      "arr": "15:05",
+      "duration": "3h 35m",
+      "aircraft": "A330",
+      "prices": {
+        "economy": 66000,
+        "premium-economy": 93500,
+        "business": 188000
+      }
+    },
+    {
+      "id": "OR-461",
+      "airline": "OR",
+      "from": "DXB",
+      "to": "ISB",
+      "dep": "23:15",
+      "arr": "02:55",
+      "duration": "3h 40m",
+      "aircraft": "A321",
+      "prices": { "economy": 59900, "business": 145000 }
+    },
 
-    { "id": "PP-730", "airline": "PP", "from": "KHI", "to": "DXB", "dep": "06:25", "arr": "07:55", "duration": "2h 30m", "aircraft": "A320", "prices": { "economy": 54900, "business": 132000 } },
-    { "id": "CA-540", "airline": "CA", "from": "KHI", "to": "DXB", "dep": "15:50", "arr": "17:20", "duration": "2h 30m", "aircraft": "A321", "prices": { "economy": 57400, "business": 138000 } },
-    { "id": "PP-731", "airline": "PP", "from": "DXB", "to": "KHI", "dep": "09:15", "arr": "12:55", "duration": "2h 40m", "aircraft": "A320", "prices": { "economy": 54900, "business": 132000 } },
-    { "id": "CA-541", "airline": "CA", "from": "DXB", "to": "KHI", "dep": "19:35", "arr": "23:15", "duration": "2h 40m", "aircraft": "A321", "prices": { "economy": 57400, "business": 138000 } },
+    {
+      "id": "PP-730",
+      "airline": "PP",
+      "from": "KHI",
+      "to": "DXB",
+      "dep": "06:25",
+      "arr": "07:55",
+      "duration": "2h 30m",
+      "aircraft": "A320",
+      "prices": { "economy": 54900, "business": 132000 }
+    },
+    {
+      "id": "CA-540",
+      "airline": "CA",
+      "from": "KHI",
+      "to": "DXB",
+      "dep": "15:50",
+      "arr": "17:20",
+      "duration": "2h 30m",
+      "aircraft": "A321",
+      "prices": { "economy": 57400, "business": 138000 }
+    },
+    {
+      "id": "PP-731",
+      "airline": "PP",
+      "from": "DXB",
+      "to": "KHI",
+      "dep": "09:15",
+      "arr": "12:55",
+      "duration": "2h 40m",
+      "aircraft": "A320",
+      "prices": { "economy": 54900, "business": 132000 }
+    },
+    {
+      "id": "CA-541",
+      "airline": "CA",
+      "from": "DXB",
+      "to": "KHI",
+      "dep": "19:35",
+      "arr": "23:15",
+      "duration": "2h 40m",
+      "aircraft": "A321",
+      "prices": { "economy": 57400, "business": 138000 }
+    },
 
-    { "id": "SK-810", "airline": "SK", "from": "LHE", "to": "IST", "dep": "05:10", "arr": "08:40", "duration": "5h 30m", "aircraft": "B787", "prices": { "economy": 98500, "premium-economy": 138000, "business": 265000, "first": 480000 } },
-    { "id": "PP-815", "airline": "PP", "from": "LHE", "to": "IST", "dep": "14:25", "arr": "17:55", "duration": "5h 30m", "aircraft": "B787", "prices": { "economy": 94900, "premium-economy": 132000, "business": 254000, "first": 455000 } },
-    { "id": "SK-811", "airline": "SK", "from": "IST", "to": "LHE", "dep": "10:20", "arr": "16:05", "duration": "5h 45m", "aircraft": "B787", "prices": { "economy": 98500, "premium-economy": 138000, "business": 265000, "first": 480000 } },
-    { "id": "PP-816", "airline": "PP", "from": "IST", "to": "LHE", "dep": "19:40", "arr": "01:30", "duration": "5h 50m", "aircraft": "B787", "prices": { "economy": 94900, "premium-economy": 132000, "business": 254000, "first": 455000 } },
+    {
+      "id": "SK-810",
+      "airline": "SK",
+      "from": "LHE",
+      "to": "IST",
+      "dep": "05:10",
+      "arr": "08:40",
+      "duration": "5h 30m",
+      "aircraft": "B787",
+      "prices": {
+        "economy": 98500,
+        "premium-economy": 138000,
+        "business": 265000,
+        "first": 480000
+      }
+    },
+    {
+      "id": "PP-815",
+      "airline": "PP",
+      "from": "LHE",
+      "to": "IST",
+      "dep": "14:25",
+      "arr": "17:55",
+      "duration": "5h 30m",
+      "aircraft": "B787",
+      "prices": {
+        "economy": 94900,
+        "premium-economy": 132000,
+        "business": 254000,
+        "first": 455000
+      }
+    },
+    {
+      "id": "SK-811",
+      "airline": "SK",
+      "from": "IST",
+      "to": "LHE",
+      "dep": "10:20",
+      "arr": "16:05",
+      "duration": "5h 45m",
+      "aircraft": "B787",
+      "prices": {
+        "economy": 98500,
+        "premium-economy": 138000,
+        "business": 265000,
+        "first": 480000
+      }
+    },
+    {
+      "id": "PP-816",
+      "airline": "PP",
+      "from": "IST",
+      "to": "LHE",
+      "dep": "19:40",
+      "arr": "01:30",
+      "duration": "5h 50m",
+      "aircraft": "B787",
+      "prices": {
+        "economy": 94900,
+        "premium-economy": 132000,
+        "business": 254000,
+        "first": 455000
+      }
+    },
 
-    { "id": "SK-902", "airline": "SK", "from": "LHE", "to": "MLE", "dep": "07:05", "arr": "11:20", "duration": "5h 15m", "aircraft": "A330", "prices": { "economy": 142000, "premium-economy": 198000, "business": 385000 } },
-    { "id": "CA-908", "airline": "CA", "from": "MLE", "to": "LHE", "dep": "13:10", "arr": "17:05", "duration": "4h 55m", "aircraft": "A330", "prices": { "economy": 142000, "premium-economy": 198000, "business": 385000 } }
+    {
+      "id": "SK-902",
+      "airline": "SK",
+      "from": "LHE",
+      "to": "MLE",
+      "dep": "07:05",
+      "arr": "11:20",
+      "duration": "5h 15m",
+      "aircraft": "A330",
+      "prices": {
+        "economy": 142000,
+        "premium-economy": 198000,
+        "business": 385000
+      }
+    },
+    {
+      "id": "CA-908",
+      "airline": "CA",
+      "from": "MLE",
+      "to": "LHE",
+      "dep": "13:10",
+      "arr": "17:05",
+      "duration": "4h 55m",
+      "aircraft": "A330",
+      "prices": {
+        "economy": 142000,
+        "premium-economy": 198000,
+        "business": 385000
+      }
+    }
   ]
 }

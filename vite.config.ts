@@ -1,13 +1,13 @@
-import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
 
 // base './' makes the build portable: it works on GitHub Pages project sites,
 // user sites, and any static host without reconfiguration.
 export default defineConfig({
-  base: './',
+  base: "./",
   plugins: [react()],
   build: {
-    outDir: 'dist',
+    outDir: "dist",
     chunkSizeWarningLimit: 1800,
     sourcemap: false,
   },

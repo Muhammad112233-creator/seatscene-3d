@@ -7,8 +7,20 @@
       "fuselageRadius": 1.95,
       "aisleWidth": 0.55,
       "classes": [
-        { "cabin": "business", "rows": 3, "abreast": [2, 2], "pitch": 1.1, "seatWidth": 0.6 },
-        { "cabin": "economy", "rows": 22, "abreast": [3, 3], "pitch": 0.81, "seatWidth": 0.45 }
+        {
+          "cabin": "business",
+          "rows": 3,
+          "abreast": [2, 2],
+          "pitch": 1.1,
+          "seatWidth": 0.6
+        },
+        {
+          "cabin": "economy",
+          "rows": 22,
+          "abreast": [3, 3],
+          "pitch": 0.81,
+          "seatWidth": 0.45
+        }
       ]
     },
     {
@@ -18,8 +30,20 @@
       "fuselageRadius": 2.0,
       "aisleWidth": 0.55,
       "classes": [
-        { "cabin": "business", "rows": 4, "abreast": [2, 2], "pitch": 1.12, "seatWidth": 0.61 },
-        { "cabin": "economy", "rows": 26, "abreast": [3, 3], "pitch": 0.81, "seatWidth": 0.45 }
+        {
+          "cabin": "business",
+          "rows": 4,
+          "abreast": [2, 2],
+          "pitch": 1.12,
+          "seatWidth": 0.61
+        },
+        {
+          "cabin": "economy",
+          "rows": 26,
+          "abreast": [3, 3],
+          "pitch": 0.81,
+          "seatWidth": 0.45
+        }
       ]
     },
     {
@@ -29,9 +53,27 @@
       "fuselageRadius": 2.7,
       "aisleWidth": 0.62,
       "classes": [
-        { "cabin": "business", "rows": 4, "abreast": [2, 2], "pitch": 1.15, "seatWidth": 0.62 },
-        { "cabin": "premium-economy", "rows": 5, "abreast": [2, 3, 2], "pitch": 0.96, "seatWidth": 0.5 },
-        { "cabin": "economy", "rows": 24, "abreast": [2, 3, 2], "pitch": 0.84, "seatWidth": 0.46 }
+        {
+          "cabin": "business",
+          "rows": 4,
+          "abreast": [2, 2],
+          "pitch": 1.15,
+          "seatWidth": 0.62
+        },
+        {
+          "cabin": "premium-economy",
+          "rows": 5,
+          "abreast": [2, 3, 2],
+          "pitch": 0.96,
+          "seatWidth": 0.5
+        },
+        {
+          "cabin": "economy",
+          "rows": 24,
+          "abreast": [2, 3, 2],
+          "pitch": 0.84,
+          "seatWidth": 0.46
+        }
       ]
     },
     {
@@ -41,10 +83,34 @@
       "fuselageRadius": 2.85,
       "aisleWidth": 0.7,
       "classes": [
-        { "cabin": "first", "rows": 2, "abreast": [1, 1], "pitch": 1.4, "seatWidth": 0.82 },
-        { "cabin": "business", "rows": 4, "abreast": [2, 2], "pitch": 1.2, "seatWidth": 0.65 },
-        { "cabin": "premium-economy", "rows": 5, "abreast": [2, 3, 2], "pitch": 1.0, "seatWidth": 0.52 },
-        { "cabin": "economy", "rows": 24, "abreast": [3, 3, 3], "pitch": 0.86, "seatWidth": 0.46 }
+        {
+          "cabin": "first",
+          "rows": 2,
+          "abreast": [1, 1],
+          "pitch": 1.4,
+          "seatWidth": 0.82
+        },
+        {
+          "cabin": "business",
+          "rows": 4,
+          "abreast": [2, 2],
+          "pitch": 1.2,
+          "seatWidth": 0.65
+        },
+        {
+          "cabin": "premium-economy",
+          "rows": 5,
+          "abreast": [2, 3, 2],
+          "pitch": 1.0,
+          "seatWidth": 0.52
+        },
+        {
+          "cabin": "economy",
+          "rows": 24,
+          "abreast": [3, 3, 3],
+          "pitch": 0.86,
+          "seatWidth": 0.46
+        }
       ]
     },
     {
@@ -54,10 +120,34 @@
       "fuselageRadius": 2.75,
       "aisleWidth": 0.68,
       "classes": [
-        { "cabin": "first", "rows": 2, "abreast": [1, 1], "pitch": 1.35, "seatWidth": 0.8 },
-        { "cabin": "business", "rows": 3, "abreast": [2, 2], "pitch": 1.18, "seatWidth": 0.64 },
-        { "cabin": "premium-economy", "rows": 4, "abreast": [2, 3, 2], "pitch": 0.98, "seatWidth": 0.51 },
-        { "cabin": "economy", "rows": 22, "abreast": [3, 3, 3], "pitch": 0.85, "seatWidth": 0.46 }
+        {
+          "cabin": "first",
+          "rows": 2,
+          "abreast": [1, 1],
+          "pitch": 1.35,
+          "seatWidth": 0.8
+        },
+        {
+          "cabin": "business",
+          "rows": 3,
+          "abreast": [2, 2],
+          "pitch": 1.18,
+          "seatWidth": 0.64
+        },
+        {
+          "cabin": "premium-economy",
+          "rows": 4,
+          "abreast": [2, 3, 2],
+          "pitch": 0.98,
+          "seatWidth": 0.51
+        },
+        {
+          "cabin": "economy",
+          "rows": 22,
+          "abreast": [3, 3, 3],
+          "pitch": 0.85,
+          "seatWidth": 0.46
+        }
       ]
     }
   ]

@@ -6,9 +6,9 @@ import {
   useMemo,
   useState,
   type ReactNode,
-} from 'react';
-import type { Booking } from '../types';
-import { loadBookings, saveBookings } from '../services/bookingService';
+} from "react";
+import type { Booking } from "../types";
+import { loadBookings, saveBookings } from "../services/bookingService";
 
 export interface BookingsValue {
   bookings: Booking[];
@@ -32,7 +32,9 @@ export function BookingsProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     try {
       saveBookings(bookings);
-    } catch { /* ignore quota errors in demo */ }
+    } catch {
+      /* ignore quota errors in demo */
+    }
   }, [bookings]);
 
   const addBooking = useCallback((b: Booking) => {
@@ -40,10 +42,17 @@ export function BookingsProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const cancelBooking = useCallback((ref: string) => {
-    setBookings((list) => list.map((b) => (b.ref === ref ? { ...b, status: 'cancelled' as const } : b)));
+    setBookings((list) =>
+      list.map((b) =>
+        b.ref === ref ? { ...b, status: "cancelled" as const } : b,
+      ),
+    );
   }, []);
 
-  const getBooking = useCallback((ref: string) => bookings.find((b) => b.ref === ref), [bookings]);
+  const getBooking = useCallback(
+    (ref: string) => bookings.find((b) => b.ref === ref),
+    [bookings],
+  );
 
   const clearBookings = useCallback(() => setBookings([]), []);
 
@@ -52,11 +61,15 @@ export function BookingsProvider({ children }: { children: ReactNode }) {
     [bookings, addBooking, cancelBooking, getBooking, clearBookings],
   );
 
-  return <BookingsContext.Provider value={value}>{children}</BookingsContext.Provider>;
+  return (
+    <BookingsContext.Provider value={value}>
+      {children}
+    </BookingsContext.Provider>
+  );
 }
 
 export function useBookings(): BookingsValue {
   const ctx = useContext(BookingsContext);
-  if (!ctx) throw new Error('useBookings must be used inside BookingsProvider');
+  if (!ctx) throw new Error("useBookings must be used inside BookingsProvider");
   return ctx;
 }

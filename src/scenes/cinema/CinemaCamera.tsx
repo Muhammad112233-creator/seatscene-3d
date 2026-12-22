@@ -1,11 +1,17 @@
-import { useEffect, useMemo, useRef } from 'react';
-import * as THREE from 'three';
-import { useFrame, useThree } from '@react-three/fiber';
-import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
-import type { Seat } from '../../types';
-import { CINEMA_FRONT_Z } from '../../services/seatService';
+import { useEffect, useMemo, useRef } from "react";
+import * as THREE from "three";
+import { useFrame, useThree } from "@react-three/fiber";
+import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
+import type { Seat } from "../../types";
+import { CINEMA_FRONT_Z } from "../../services/seatService";
 
-export type CinemaPreset = 'full' | 'front' | 'middle' | 'rear' | 'screen' | 'selected';
+export type CinemaPreset =
+  | "full"
+  | "front"
+  | "middle"
+  | "rear"
+  | "screen"
+  | "selected";
 
 export interface Pose {
   pos: [number, number, number];
@@ -28,10 +34,16 @@ export function cinemaGeometryDims(hall: HallDims) {
 export function cinemaPresets(hall: HallDims): Record<CinemaPreset, Pose> {
   const { rowsZ, screenZ, backZ, midZ } = cinemaGeometryDims(hall);
   return {
-    full: { pos: [0, 5.2, backZ - 0.8], target: [0, 2.3, screenZ + rowsZ * 0.55] },
+    full: {
+      pos: [0, 5.2, backZ - 0.8],
+      target: [0, 2.3, screenZ + rowsZ * 0.55],
+    },
     front: { pos: [0, 1.7, CINEMA_FRONT_Z + 0.4], target: [0, 2.9, screenZ] },
     middle: { pos: [0, 2.0, midZ + 0.5], target: [0, 2.3, screenZ] },
-    rear: { pos: [0, 3.0, CINEMA_FRONT_Z + rowsZ - 0.6], target: [0, 1.7, screenZ + 1] },
+    rear: {
+      pos: [0, 3.0, CINEMA_FRONT_Z + rowsZ - 0.6],
+      target: [0, 1.7, screenZ + 1],
+    },
     screen: { pos: [0, 1.6, midZ - 1.5], target: [0, 3.15, screenZ] },
     selected: { pos: [0, 3.0, backZ - 4], target: [0, 1.5, midZ] },
   };
@@ -68,8 +80,16 @@ function pathPose(progress: number, hall: HallDims): Pose {
 function smooth(t: number) {
   return t * t * (3 - 2 * t);
 }
-function lerp3(a: [number, number, number], b: [number, number, number], t: number): [number, number, number] {
-  return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+function lerp3(
+  a: [number, number, number],
+  b: [number, number, number],
+  t: number,
+): [number, number, number] {
+  return [
+    a[0] + (b[0] - a[0]) * t,
+    a[1] + (b[1] - a[1]) * t,
+    a[2] + (b[2] - a[2]) * t,
+  ];
 }
 function easeInOutCubic(t: number) {
   return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -86,7 +106,7 @@ interface RigProps {
   reducedMotion?: boolean;
 }
 
-const ZOOM_EVENT = 'ss:zoom';
+const ZOOM_EVENT = "ss:zoom";
 
 export function triggerZoom(dir: 1 | -1) {
   window.dispatchEvent(new CustomEvent(ZOOM_EVENT, { detail: dir }));
@@ -96,7 +116,14 @@ export function triggerZoom(dir: 1 | -1) {
  * Smooth camera rig: preset transitions, scroll-driven flight and
  * target clamping so the user can never leave the auditorium.
  */
-export function CameraRig({ controlsRef, pose, scrollProgress, hall, bounds, reducedMotion }: RigProps) {
+export function CameraRig({
+  controlsRef,
+  pose,
+  scrollProgress,
+  hall,
+  bounds,
+  reducedMotion,
+}: RigProps) {
   const { camera } = useThree();
   const anim = useRef<{
     fromP: THREE.Vector3;

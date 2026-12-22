@@ -1,9 +1,9 @@
-import { useMemo, useRef } from 'react';
-import * as THREE from 'three';
-import { useFrame, type ThreeEvent } from '@react-three/fiber';
-import type { Seat, SeatView } from '../../types';
-import { accentMaterial, detailMaterial, stateMaterial } from '../shared/geo';
-import { cinemaSeatGeometry } from './cinemaSeatGeo';
+import { useMemo, useRef } from "react";
+import * as THREE from "three";
+import { useFrame, type ThreeEvent } from "@react-three/fiber";
+import type { Seat, SeatView } from "../../types";
+import { accentMaterial, detailMaterial, stateMaterial } from "../shared/geo";
+import { cinemaSeatGeometry } from "./cinemaSeatGeo";
 
 /** Translated label helpers — built outside the canvas (contexts don't cross). */
 export interface SceneStrings {
@@ -22,14 +22,24 @@ interface SeatMeshProps {
   onHover: (seat: Seat | null) => void;
 }
 
-function SeatMesh({ seat, view, seatWidth, hovered, onSelect, onHover }: SeatMeshProps) {
+function SeatMesh({
+  seat,
+  view,
+  seatWidth,
+  hovered,
+  onSelect,
+  onHover,
+}: SeatMeshProps) {
   const meshRef = useRef<THREE.Group>(null);
   const ringRef = useRef<THREE.Mesh>(null);
-  const geo = useMemo(() => cinemaSeatGeometry(seat.category, seatWidth), [seat.category, seatWidth]);
+  const geo = useMemo(
+    () => cinemaSeatGeometry(seat.category, seatWidth),
+    [seat.category, seatWidth],
+  );
   const mat = stateMaterial(view);
   const accent = accentMaterial(seat.category);
   const detail = detailMaterial();
-  const targetScale = hovered ? 1.07 : view === 'selected' ? 1.045 : 1;
+  const targetScale = hovered ? 1.07 : view === "selected" ? 1.045 : 1;
 
   useFrame((state, dt) => {
     const g = meshRef.current;
@@ -62,12 +72,31 @@ function SeatMesh({ seat, view, seatWidth, hovered, onSelect, onHover }: SeatMes
   };
 
   return (
-    <group ref={meshRef} position={seat.pos} onPointerOver={handleOver} onPointerOut={handleOut} onClick={handleClick}>
-      <mesh geometry={geo} material={[mat, accent, detail]} castShadow receiveShadow />
-      {view === 'selected' && (
+    <group
+      ref={meshRef}
+      position={seat.pos}
+      onPointerOver={handleOver}
+      onPointerOut={handleOut}
+      onClick={handleClick}
+    >
+      <mesh
+        geometry={geo}
+        material={[mat, accent, detail]}
+        castShadow
+        receiveShadow
+      />
+      {view === "selected" && (
         <mesh ref={ringRef} rotation-x={-Math.PI / 2} position={[0, 0.025, 0]}>
-          <circleGeometry args={[seat.category === 'couple' ? 0.66 : 0.44, 26]} />
-          <meshBasicMaterial color="#2dd4bf" transparent opacity={0.5} toneMapped={false} depthWrite={false} />
+          <circleGeometry
+            args={[seat.category === "couple" ? 0.66 : 0.44, 26]}
+          />
+          <meshBasicMaterial
+            color="#2dd4bf"
+            transparent
+            opacity={0.5}
+            toneMapped={false}
+            depthWrite={false}
+          />
         </mesh>
       )}
     </group>
@@ -84,11 +113,18 @@ interface SeatsProps {
 }
 
 /** All auditorium seats — hover state lifted so a single tooltip renders. */
-export function CinemaSeats({ seats, selected, hoveredId, seatWidth, onSelect, onHover }: SeatsProps) {
+export function CinemaSeats({
+  seats,
+  selected,
+  hoveredId,
+  seatWidth,
+  onSelect,
+  onHover,
+}: SeatsProps) {
   return (
     <group>
       {seats.map((seat) => {
-        const view: SeatView = selected.has(seat.id) ? 'selected' : seat.state;
+        const view: SeatView = selected.has(seat.id) ? "selected" : seat.state;
         return (
           <SeatMesh
             key={seat.id}

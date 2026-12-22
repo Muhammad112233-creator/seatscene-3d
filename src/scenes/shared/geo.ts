@@ -1,9 +1,14 @@
-import * as THREE from 'three';
-import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import type { SeatView } from '../../types';
+import * as THREE from "three";
+import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import type { SeatView } from "../../types";
 
 /** Rounded-box geometry (extruded rounded rectangle with bevel). */
-export function roundedBox(w: number, h: number, d: number, r = 0.03): THREE.BufferGeometry {
+export function roundedBox(
+  w: number,
+  h: number,
+  d: number,
+  r = 0.03,
+): THREE.BufferGeometry {
   const radius = Math.max(0.004, Math.min(r, w / 2 - 0.002, h / 2 - 0.002));
   const x = -w / 2;
   const y = -h / 2;
@@ -42,15 +47,27 @@ function normalize(g: THREE.BufferGeometry): THREE.BufferGeometry {
   if (out !== g) g.dispose();
   // Keep the attribute set consistent so merges never fail.
   for (const key of Object.keys(out.attributes)) {
-    if (key !== 'position' && key !== 'normal' && key !== 'uv' && key !== 'color') out.deleteAttribute(key);
+    if (
+      key !== "position" &&
+      key !== "normal" &&
+      key !== "uv" &&
+      key !== "color"
+    )
+      out.deleteAttribute(key);
   }
   if (!out.attributes.uv) {
     const count = out.attributes.position.count;
-    out.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(count * 2), 2));
+    out.setAttribute(
+      "uv",
+      new THREE.BufferAttribute(new Float32Array(count * 2), 2),
+    );
   }
   if (!out.attributes.color) {
     const count = out.attributes.position.count;
-    out.setAttribute('color', new THREE.BufferAttribute(new Float32Array(count * 3).fill(1), 3));
+    out.setAttribute(
+      "color",
+      new THREE.BufferAttribute(new Float32Array(count * 3).fill(1), 3),
+    );
   }
   out.clearGroups();
   return out;
@@ -60,7 +77,10 @@ function normalize(g: THREE.BufferGeometry): THREE.BufferGeometry {
  * Paint a geometry with a flat vertex colour (used by the detail material,
  * which enables vertexColors while fabric/accent materials ignore the attr).
  */
-export function paint(g: THREE.BufferGeometry, hex: string): THREE.BufferGeometry {
+export function paint(
+  g: THREE.BufferGeometry,
+  hex: string,
+): THREE.BufferGeometry {
   const c = new THREE.Color().setStyle(hex);
   const n = g.attributes.position.count;
   const arr = new Float32Array(n * 3);
@@ -69,7 +89,7 @@ export function paint(g: THREE.BufferGeometry, hex: string): THREE.BufferGeometr
     arr[i * 3 + 1] = c.g;
     arr[i * 3 + 2] = c.b;
   }
-  g.setAttribute('color', new THREE.BufferAttribute(arr, 3));
+  g.setAttribute("color", new THREE.BufferAttribute(arr, 3));
   return g;
 }
 
@@ -98,17 +118,19 @@ export function mergeSeatParts(
   det?.forEach((g, i) => {
     if (g !== detail![i]) g.dispose();
   });
-  if (!fabMerged) throw new Error('Failed to merge seat fabric parts');
+  if (!fabMerged) throw new Error("Failed to merge seat fabric parts");
   if (!accMerged) {
     fabric.forEach((g) => g.dispose());
     return fabMerged;
   }
-  const chunks = detMerged ? [fabMerged, accMerged, detMerged] : [fabMerged, accMerged];
+  const chunks = detMerged
+    ? [fabMerged, accMerged, detMerged]
+    : [fabMerged, accMerged];
   const merged = mergeGeometries(chunks, true);
   fabMerged.dispose();
   accMerged.dispose();
   detMerged?.dispose();
-  if (!merged) throw new Error('Failed to merge seat groups');
+  if (!merged) throw new Error("Failed to merge seat groups");
   return merged;
 }
 
@@ -116,22 +138,27 @@ export function mergeSeatParts(
 
 const stateMats = new Map<string, THREE.MeshStandardMaterial>();
 
-const STATE_DEFS: Record<SeatView | 'inactive', Partial<THREE.MeshStandardMaterialParameters>> = {
-  available: { color: '#1f9d55', roughness: 0.88, metalness: 0.02 },
+const STATE_DEFS: Record<
+  SeatView | "inactive",
+  Partial<THREE.MeshStandardMaterialParameters>
+> = {
+  available: { color: "#1f9d55", roughness: 0.88, metalness: 0.02 },
   selected: {
-    color: '#14b8a6',
+    color: "#14b8a6",
     roughness: 0.45,
     metalness: 0.05,
-    emissive: '#0d9488',
+    emissive: "#0d9488",
     emissiveIntensity: 0.55,
   },
-  occupied: { color: '#7d7d82', roughness: 0.92, metalness: 0.0 },
-  reserved: { color: '#d97706', roughness: 0.85, metalness: 0.02 },
-  unavailable: { color: '#cf4343', roughness: 0.85, metalness: 0.02 },
-  inactive: { color: '#45454d', roughness: 0.92, metalness: 0.0 },
+  occupied: { color: "#7d7d82", roughness: 0.92, metalness: 0.0 },
+  reserved: { color: "#d97706", roughness: 0.85, metalness: 0.02 },
+  unavailable: { color: "#cf4343", roughness: 0.85, metalness: 0.02 },
+  inactive: { color: "#45454d", roughness: 0.92, metalness: 0.0 },
 };
 
-export function stateMaterial(view: SeatView | 'inactive'): THREE.MeshStandardMaterial {
+export function stateMaterial(
+  view: SeatView | "inactive",
+): THREE.MeshStandardMaterial {
   const key = view;
   let m = stateMats.get(key);
   if (!m) {
@@ -144,33 +171,47 @@ export function stateMaterial(view: SeatView | 'inactive'): THREE.MeshStandardMa
 const accentMats = new Map<string, THREE.MeshStandardMaterial>();
 
 const ACCENT_DEFS: Record<string, string> = {
-  standard: '#26262b',
-  premium: '#b45309',
-  vip: '#d97706',
-  recliner: '#2f6f8f',
-  couple: '#9f1239',
-  accessible: '#0891b2',
-  economy: '#3f3f46',
-  'premium-economy': '#9a7b3f',
-  business: '#b45309',
-  first: '#8a5a12',
+  standard: "#26262b",
+  premium: "#b45309",
+  vip: "#d97706",
+  recliner: "#2f6f8f",
+  couple: "#9f1239",
+  accessible: "#0891b2",
+  economy: "#3f3f46",
+  "premium-economy": "#9a7b3f",
+  business: "#b45309",
+  first: "#8a5a12",
 };
 
 export function accentMaterial(category: string): THREE.MeshStandardMaterial {
   let m = accentMats.get(category);
   if (!m) {
     m = new THREE.MeshStandardMaterial({
-      color: ACCENT_DEFS[category] ?? '#3f3f46',
+      color: ACCENT_DEFS[category] ?? "#3f3f46",
       roughness: 0.6,
-      metalness: category === 'premium' || category === 'vip' || category === 'business' || category === 'first' ? 0.45 : 0.1,
+      metalness:
+        category === "premium" ||
+        category === "vip" ||
+        category === "business" ||
+        category === "first"
+          ? 0.45
+          : 0.1,
     });
     accentMats.set(category, m);
   }
   return m;
 }
 
-export function plainMaterial(color: string, opts: Partial<THREE.MeshStandardMaterialParameters> = {}): THREE.MeshStandardMaterial {
-  return new THREE.MeshStandardMaterial({ color, roughness: 0.9, metalness: 0.04, ...opts });
+export function plainMaterial(
+  color: string,
+  opts: Partial<THREE.MeshStandardMaterialParameters> = {},
+): THREE.MeshStandardMaterial {
+  return new THREE.MeshStandardMaterial({
+    color,
+    roughness: 0.9,
+    metalness: 0.04,
+    ...opts,
+  });
 }
 
 let detailMat: THREE.MeshStandardMaterial | null = null;
@@ -179,7 +220,7 @@ let detailMat: THREE.MeshStandardMaterial | null = null;
 export function detailMaterial(): THREE.MeshStandardMaterial {
   if (!detailMat) {
     detailMat = new THREE.MeshStandardMaterial({
-      color: '#ffffff',
+      color: "#ffffff",
       vertexColors: true,
       roughness: 0.72,
       metalness: 0.18,
@@ -202,28 +243,31 @@ export interface TextTextureOptions {
   border?: string;
 }
 
-export function textTexture(text: string, opts: TextTextureOptions = {}): THREE.CanvasTexture {
+export function textTexture(
+  text: string,
+  opts: TextTextureOptions = {},
+): THREE.CanvasTexture {
   const key = `${text}|${JSON.stringify(opts)}`;
   const cached = textTextures.get(key);
   if (cached) return cached;
 
   const w = opts.w ?? 256;
   const h = opts.h ?? 128;
-  const canvas = document.createElement('canvas');
+  const canvas = document.createElement("canvas");
   canvas.width = w;
   canvas.height = h;
-  const ctx = canvas.getContext('2d')!;
-  ctx.fillStyle = opts.bg ?? '#111114';
+  const ctx = canvas.getContext("2d")!;
+  ctx.fillStyle = opts.bg ?? "#111114";
   ctx.fillRect(0, 0, w, h);
   if (opts.border) {
     ctx.strokeStyle = opts.border;
     ctx.lineWidth = 6;
     ctx.strokeRect(3, 3, w - 6, h - 6);
   }
-  ctx.fillStyle = opts.fg ?? '#f5f5f5';
-  ctx.font = `${opts.bold ? '700' : '600'} ${opts.font ?? Math.floor(h * 0.5)}px Inter, Arial, sans-serif`;
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
+  ctx.fillStyle = opts.fg ?? "#f5f5f5";
+  ctx.font = `${opts.bold ? "700" : "600"} ${opts.font ?? Math.floor(h * 0.5)}px Inter, Arial, sans-serif`;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
   ctx.fillText(text, w / 2, h / 2 + 2);
 
   const tex = new THREE.CanvasTexture(canvas);
@@ -235,27 +279,34 @@ export function textTexture(text: string, opts: TextTextureOptions = {}): THREE.
 
 /** Soft glowing screen texture for the cinema screen. */
 export function cinemaScreenTexture(): THREE.CanvasTexture {
-  const key = '__screen';
+  const key = "__screen";
   const cached = textTextures.get(key);
   if (cached) return cached;
   const w = 1024;
   const h = 448;
-  const canvas = document.createElement('canvas');
+  const canvas = document.createElement("canvas");
   canvas.width = w;
   canvas.height = h;
-  const ctx = canvas.getContext('2d')!;
+  const ctx = canvas.getContext("2d")!;
   const grad = ctx.createLinearGradient(0, 0, w, h);
-  grad.addColorStop(0, '#0a1622');
-  grad.addColorStop(0.45, '#123047');
-  grad.addColorStop(0.7, '#1d4a5e');
-  grad.addColorStop(1, '#0a1622');
+  grad.addColorStop(0, "#0a1622");
+  grad.addColorStop(0.45, "#123047");
+  grad.addColorStop(0.7, "#1d4a5e");
+  grad.addColorStop(1, "#0a1622");
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, w, h);
   // horizon glow
-  const glow = ctx.createRadialGradient(w / 2, h * 0.62, 10, w / 2, h * 0.62, w * 0.55);
-  glow.addColorStop(0, 'rgba(255, 214, 160, 0.55)');
-  glow.addColorStop(0.4, 'rgba(120, 190, 210, 0.18)');
-  glow.addColorStop(1, 'rgba(0,0,0,0)');
+  const glow = ctx.createRadialGradient(
+    w / 2,
+    h * 0.62,
+    10,
+    w / 2,
+    h * 0.62,
+    w * 0.55,
+  );
+  glow.addColorStop(0, "rgba(255, 214, 160, 0.55)");
+  glow.addColorStop(0.4, "rgba(120, 190, 210, 0.18)");
+  glow.addColorStop(1, "rgba(0,0,0,0)");
   ctx.fillStyle = glow;
   ctx.fillRect(0, 0, w, h);
   // film grain
@@ -265,13 +316,13 @@ export function cinemaScreenTexture(): THREE.CanvasTexture {
     ctx.fillStyle = `rgba(255,255,255,${Math.random() * 0.05})`;
     ctx.fillRect(x, y, 1.5, 1.5);
   }
-  ctx.fillStyle = 'rgba(245,245,244,0.9)';
-  ctx.font = '700 44px Inter, Arial, sans-serif';
-  ctx.textAlign = 'center';
-  ctx.fillText('SEATSCENE CINEMA', w / 2, h * 0.4);
-  ctx.font = '500 24px Inter, Arial, sans-serif';
-  ctx.fillStyle = 'rgba(245,245,244,0.55)';
-  ctx.fillText('— DEMO PRESENTATION —', w / 2, h * 0.52);
+  ctx.fillStyle = "rgba(245,245,244,0.9)";
+  ctx.font = "700 44px Inter, Arial, sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText("SEATSCENE CINEMA", w / 2, h * 0.4);
+  ctx.font = "500 24px Inter, Arial, sans-serif";
+  ctx.fillStyle = "rgba(245,245,244,0.55)";
+  ctx.fillText("— DEMO PRESENTATION —", w / 2, h * 0.52);
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
   textTextures.set(key, tex);
@@ -280,15 +331,15 @@ export function cinemaScreenTexture(): THREE.CanvasTexture {
 
 /** Window texture: bright rounded pane with a dark frame. */
 export function windowTexture(): THREE.CanvasTexture {
-  const key = '__window';
+  const key = "__window";
   const cached = textTextures.get(key);
   if (cached) return cached;
   const w = 128;
   const h = 96;
-  const canvas = document.createElement('canvas');
+  const canvas = document.createElement("canvas");
   canvas.width = w;
   canvas.height = h;
-  const ctx = canvas.getContext('2d')!;
+  const ctx = canvas.getContext("2d")!;
   ctx.clearRect(0, 0, w, h);
   const r = 34;
   ctx.beginPath();
@@ -299,13 +350,13 @@ export function windowTexture(): THREE.CanvasTexture {
   ctx.arcTo(0, 0, w, 0, r);
   ctx.closePath();
   const grad = ctx.createLinearGradient(0, 0, 0, h);
-  grad.addColorStop(0, '#f8fbff');
-  grad.addColorStop(0.55, '#e8f1fb');
-  grad.addColorStop(1, '#cfe2f4');
+  grad.addColorStop(0, "#f8fbff");
+  grad.addColorStop(0.55, "#e8f1fb");
+  grad.addColorStop(1, "#cfe2f4");
   ctx.fillStyle = grad;
   ctx.fill();
   ctx.lineWidth = 7;
-  ctx.strokeStyle = '#2a2a2e';
+  ctx.strokeStyle = "#2a2a2e";
   ctx.stroke();
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;

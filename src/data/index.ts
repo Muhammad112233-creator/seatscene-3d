@@ -5,21 +5,25 @@ import type {
   Cinema,
   Flight,
   Movie,
-} from '../types';
+} from "../types";
 
-import moviesJson from './movies.json';
-import cinemasJson from './cinemas.json';
-import flightsJson from './flights.json';
-import aircraftJson from './aircraft.json';
+import moviesJson from "./movies.json";
+import cinemasJson from "./cinemas.json";
+import flightsJson from "./flights.json";
+import aircraftJson from "./aircraft.json";
 
 // All demo data lives in plain JSON next to this loader. Components never
 // import the JSON directly, so datasets can be swapped without touching UI.
 export const movies: Movie[] = (moviesJson as { movies: Movie[] }).movies;
 export const cinemas: Cinema[] = (cinemasJson as { cinemas: Cinema[] }).cinemas;
-export const airports: Airport[] = (flightsJson as { airports: Airport[] }).airports;
-export const airlines: Airline[] = (flightsJson as { airlines: Airline[] }).airlines;
+export const airports: Airport[] = (flightsJson as { airports: Airport[] })
+  .airports;
+export const airlines: Airline[] = (flightsJson as { airlines: Airline[] })
+  .airlines;
 export const flights: Flight[] = (flightsJson as { flights: Flight[] }).flights;
-export const aircraftList: Aircraft[] = (aircraftJson as { aircraft: Aircraft[] }).aircraft;
+export const aircraftList: Aircraft[] = (
+  aircraftJson as { aircraft: Aircraft[] }
+).aircraft;
 
 export function getAircraft(id: string): Aircraft | undefined {
   return aircraftList.find((a) => a.id === id);
@@ -46,13 +50,27 @@ export function routeLabel(from: string, to: string): string {
 }
 
 /** Flights that serve the requested cabin class on the requested route. */
-export function searchFlights(from: string, to: string, cabin: string): Flight[] {
-  return flights.filter((f) => f.from === from && f.to === to && (f.prices as Record<string, number>)[cabin] !== undefined);
+export function searchFlights(
+  from: string,
+  to: string,
+  cabin: string,
+): Flight[] {
+  return flights.filter(
+    (f) =>
+      f.from === from &&
+      f.to === to &&
+      (f.prices as Record<string, number>)[cabin] !== undefined,
+  );
 }
 
 /** Deterministic demo return leg for round trips. */
-export function findReturnFlight(outbound: Flight, preferredDep?: string): Flight {
-  const reverse = flights.filter((f) => f.from === outbound.to && f.to === outbound.from);
+export function findReturnFlight(
+  outbound: Flight,
+  preferredDep?: string,
+): Flight {
+  const reverse = flights.filter(
+    (f) => f.from === outbound.to && f.to === outbound.from,
+  );
   if (reverse.length === 0) {
     // Mirror the outbound as a last-resort demo return leg.
     return {
