@@ -1,0 +1,266 @@
+{
+  "cinemas": [
+    {
+      "id": "aurora-gulberg",
+      "name": "Aurora Cineplex — Gulberg",
+      "nameUr": "اورورا سینیپلیکس — گلبرگ",
+      "city": "Lahore",
+      "cityUr": "لاہور",
+      "address": "Main Boulevard, Gulberg III",
+      "showtimes": [
+        "11:30",
+        "14:15",
+        "17:45",
+        "20:30",
+        "23:00"
+      ],
+      "halls": [
+        {
+          "id": "grand-hall",
+          "name": "Grand Hall",
+          "nameUr": "گرینڈ ہال",
+          "rows": 9,
+          "blocks": [
+            4,
+            6,
+            4
+          ],
+          "rowPitch": 1.32,
+          "seatWidth": 0.64,
+          "aisleWidth": 1.15,
+          "riser": 0.17,
+          "zoneByRow": [
+            "standard",
+            "standard",
+            "standard",
+            "premium",
+            "premium",
+            "premium",
+            "vip",
+            "vip",
+            "vip"
+          ],
+          "accessibleEnds": true,
+          "maxTickets": 8,
+          "occupancy": 0.42,
+          "pricing": {
+            "standard": 850,
+            "premium": 1200,
+            "vip": 1600,
+            "recliner": 2200,
+            "couple": 2600,
+            "accessible": 850
+          }
+        },
+        {
+          "id": "noir-screen",
+          "name": "Noir Recliner Screen",
+          "nameUr": "نوار ریکلئر اسکرین",
+          "rows": 6,
+          "blocks": [
+            3,
+            4,
+            3
+          ],
+          "rowPitch": 1.6,
+          "seatWidth": 0.78,
+          "aisleWidth": 1.2,
+          "riser": 0.2,
+          "zoneByRow": [
+            "recliner",
+            "recliner",
+            "recliner",
+            "premium",
+            "premium",
+            "premium"
+          ],
+          "accessibleEnds": true,
+          "maxTickets": 6,
+          "occupancy": 0.3,
+          "pricing": {
+            "standard": 850,
+            "premium": 1200,
+            "vip": 1600,
+            "recliner": 2200,
+            "couple": 2600,
+            "accessible": 850
+          }
+        }
+      ]
+    },
+    {
+      "id": "grand-dha",
+      "name": "Grand Cinemas — DHA Phase 5",
+      "nameUr": "گرینڈ سینماز — ڈی ایچ اے فیز 5",
+      "city": "Lahore",
+      "cityUr": "لاہور",
+      "address": "Y-Block Commercial, DHA Phase 5",
+      "showtimes": [
+        "12:00",
+        "15:00",
+        "18:15",
+        "21:00"
+      ],
+      "halls": [
+        {
+          "id": "orchid",
+          "name": "Orchid Hall",
+          "nameUr": "ارکڈ ہال",
+          "rows": 8,
+          "blocks": [
+            5,
+            6
+          ],
+          "rowPitch": 1.28,
+          "seatWidth": 0.62,
+          "aisleWidth": 1.1,
+          "riser": 0.16,
+          "zoneByRow": [
+            "standard",
+            "standard",
+            "standard",
+            "standard",
+            "premium",
+            "premium",
+            "premium",
+            "vip"
+          ],
+          "accessibleEnds": true,
+          "maxTickets": 8,
+          "occupancy": 0.5,
+          "pricing": {
+            "standard": 900,
+            "premium": 1300,
+            "vip": 1700,
+            "recliner": 2300,
+            "couple": 2700,
+            "accessible": 900
+          }
+        },
+        {
+          "id": "indie-room",
+          "name": "Indie Room",
+          "nameUr": "انڈی روم",
+          "rows": 5,
+          "blocks": [
+            3,
+            2,
+            3
+          ],
+          "rowPitch": 1.3,
+          "seatWidth": 0.66,
+          "aisleWidth": 1.1,
+          "riser": 0.18,
+          "zoneByRow": [
+            "standard",
+            "standard",
+            "premium",
+            "premium",
+            "couple"
+          ],
+          "accessibleEnds": true,
+          "maxTickets": 6,
+          "occupancy": 0.26,
+          "pricing": {
+            "standard": 800,
+            "premium": 1150,
+            "vip": 1600,
+            "recliner": 2100,
+            "couple": 2500,
+            "accessible": 800
+          }
+        }
+      ]
+    },
+    {
+      "id": "metro-imax",
+      "name": "Metro IMAX — Johar Town",
+      "nameUr": "میٹرو آئی میکس — جوہار ٹاؤن",
+      "city": "Lahore",
+      "cityUr": "لاہور",
+      "address": "Johar Town Main Boulevard",
+      "showtimes": [
+        "10:45",
+        "13:30",
+        "16:30",
+        "19:30",
+        "22:30"
+      ],
+      "halls": [
+        {
+          "id": "vista-max",
+          "name": "Vista MAX",
+          "nameUr": "وسٹا میکس",
+          "rows": 11,
+          "blocks": [
+            5,
+            6,
+            5
+          ],
+          "rowPitch": 1.3,
+          "seatWidth": 0.64,
+          "aisleWidth": 1.2,
+          "riser": 0.16,
+          "zoneByRow": [
+            "standard",
+            "standard",
+            "standard",
+            "standard",
+            "premium",
+            "premium",
+            "premium",
+            "premium",
+            "vip",
+            "vip",
+            "vip"
+          ],
+          "accessibleEnds": true,
+          "maxTickets": 10,
+          "occupancy": 0.58,
+          "pricing": {
+            "standard": 1100,
+            "premium": 1500,
+            "vip": 1900,
+            "recliner": 2500,
+            "couple": 2900,
+            "accessible": 1100
+          }
+        },
+        {
+          "id": "studio-two",
+          "name": "Studio Two",
+          "nameUr": "اسٹوڈیو ٹو",
+          "rows": 7,
+          "blocks": [
+            4,
+            5
+          ],
+          "rowPitch": 1.26,
+          "seatWidth": 0.62,
+          "aisleWidth": 1.05,
+          "riser": 0.16,
+          "zoneByRow": [
+            "standard",
+            "standard",
+            "standard",
+            "premium",
+            "premium",
+            "recliner",
+            "recliner"
+          ],
+          "accessibleEnds": true,
+          "maxTickets": 8,
+          "occupancy": 0.36,
+          "pricing": {
+            "standard": 950,
+            "premium": 1350,
+            "vip": 1750,
+            "recliner": 2300,
+            "couple": 2700,
+            "accessible": 950
+          }
+        }
+      ]
+    }
+  ]
+}

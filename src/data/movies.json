@@ -1,0 +1,88 @@
+{
+  "movies": [
+    {
+      "id": "horizon-line",
+      "title": "Horizon Line",
+      "titleUr": "ہورائزن لائن",
+      "genre": "Sci-Fi · Adventure",
+      "genreUr": "سائنسی تخیلی · مہم",
+      "duration": "2h 14m",
+      "language": "English",
+      "languageUr": "انگریزی",
+      "rating": "U/A 13+",
+      "poster": "images/posters/horizon-line.jpg",
+      "synopsis": "A survey pilot and a stranded geologist must cross a dying desert to reach the last relay station before the ring overhead collapses.",
+      "synopsisUr": "ایک سروے پائلٹ اور پھنسے ہوئے جیولوجسٹ کو اسکرین کے اوپر والے ہلکے کے گرنے سے پہلے آخری ریلے اسٹیشن تک بیابانی پار کرنی ہوگی۔"
+    },
+    {
+      "id": "the-last-signal",
+      "title": "The Last Signal",
+      "titleUr": "آخری سگنل",
+      "genre": "Thriller · Mystery",
+      "genreUr": "تھریلر · پہیلی",
+      "duration": "1h 58m",
+      "language": "English",
+      "languageUr": "انگریزی",
+      "rating": "U/A 16+",
+      "poster": "images/posters/last-signal.jpg",
+      "synopsis": "When a decommissioned observatory starts broadcasting a voice from thirty years ago, a night technician follows the transmission into the fog.",
+      "synopsisUr": "جب ایک بند ریڈیو تجسس گاہ تیس سال پرانی آواز بھیجنا شروع کر دیتی ہے، تو ایک رات کا تکنیشنی اس نشریات کے پیچھے دھند میں چلا جاتا ہے۔"
+    },
+    {
+      "id": "copper-sky",
+      "title": "Copper Sky",
+      "titleUr": "کاپر اسکائی",
+      "genre": "Neo-Western · Drama",
+      "genreUr": "نیو ویسٹرن · ڈرامہ",
+      "duration": "2h 06m",
+      "language": "Urdu",
+      "languageUr": "اردو",
+      "rating": "U/A 13+",
+      "poster": "images/posters/copper-sky.jpg",
+      "synopsis": "Two estranged siblings drive a stolen truck across the salt flats, carrying a secret their father buried with the old highway.",
+      "synopsisUr": "دو الگ بھائی بہن چوری کی ٹرک لے کر نمک کے میدانوں کے پار چلتے ہیں، ساتھ ایک راز جو ان کے والد نے پرانی شاہراہ کے ساتھ دفنایا تھا۔"
+    },
+    {
+      "id": "static-bloom",
+      "title": "Static Bloom",
+      "titleUr": "سٹیٹک بلوم",
+      "genre": "Animation · Family",
+      "genreUr": "اینیمیشن · خاندانی",
+      "duration": "1h 42m",
+      "language": "Urdu",
+      "languageUr": "اردو",
+      "rating": "U",
+      "poster": "images/posters/static-bloom.jpg",
+      "synopsis": "A radio-obsessed girl discovers a giant flower growing through her village square that only blooms when the town's transmitters hum.",
+      "synopsisUr": "ایک لڑکی جو ریڈیو کی شیخی کرتی ہے، اپنے گاؤں کے چوک پر ایک عظیم پھول کھڑتا پاتی ہے جو صرف اس وقت کھلتا ہے جب شہر کے ٹرانسمیٹرز گُنگوناتے ہیں۔"
+    },
+    {
+      "id": "paper-tigers",
+      "title": "Paper Tigers",
+      "titleUr": "کاغذی شیر",
+      "genre": "Action · Crime",
+      "genreUr": "ایکشن · جرم",
+      "duration": "2h 21m",
+      "language": "Urdu",
+      "languageUr": "اردو",
+      "rating": "U/A 16+",
+      "poster": "images/posters/paper-tigers.jpg",
+      "synopsis": "A retired courier is pulled back into Lahore's night market underworld when one last envelope refuses to stay delivered.",
+      "synopsisUr": "ایک ریٹائرڈ کورئیر کو لاہور کی رات کی منڈی کی دنیا میں واپس اس وقت کھینچ لیا جاتا ہے جب آخری لفافہ پہنچنے سے انکار کر دیتا ہے۔"
+    },
+    {
+      "id": "echo-valley",
+      "title": "Echo Valley",
+      "titleUr": "ایکو ویلی",
+      "genre": "Mystery · Horror",
+      "genreUr": "پہیلی · ہرر",
+      "duration": "1h 51m",
+      "language": "English",
+      "languageUr": "انگریزی",
+      "rating": "U/A 18+",
+      "poster": "images/posters/echo-valley.jpg",
+      "synopsis": "A sound archivist returns to the valley where her brother vanished, only to find the recordings keep answering questions nobody asked.",
+      "synopsisUr": "ایک صوتیاتی محفوظات کرنے والی اپنے بھائی کے غائب ہونے والی وادی میں واپس جاتی ہے اور پاتی ہے کہ ریکارڈنگز ایسے سوالوں کے جوابات دیتی ہیں جو کسی نے پوچھے ہی نہیں۔"
+    }
+  ]
+}
